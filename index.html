@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Honour's Blog — thoughts · life · everything in between</title>
+  <meta name="description" content="Honour's Blog — a personal corner of the internet: life, reflections, opinions and a little football, written the old-school way."/>
+  <meta name="theme-color" content="#1a1209"/>
+  <meta property="og:title" content="Honour's Blog"/>
+  <meta property="og:description" content="Thoughts · life · everything in between. A personal blog with a vintage newspaper soul."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fdfaf3'/%3E%3Ctext x='32' y='50' font-size='52' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='%23b5251a'%3EH%3C/text%3E%3C/svg%3E"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Abril+Fatface&family=Special+Elite&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-page="home" id="top">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    ★ WELCOME TO HONOUR'S CORNER OF THE INTERNET ★ &nbsp;&nbsp; EST. 2025 &nbsp;&nbsp; ★
+  </div>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <hr class="header-rule"/>
+    <h1 class="site-title"><a href="index.html"><span>H</span>onour's Blog</a></h1>
+    <p class="site-tagline">thoughts · life · everything in between</p>
+    <div class="header-meta">
+      <span class="vol">VOL. I &nbsp;|&nbsp; No. 1</span>
+      <span id="dateDisplay"></span>
+      <span>Updated Whenever I Feel Like It 😄</span>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="#top" aria-current="page">🏠 Home</a>
+    <a href="#posts">📝 Posts</a>
+    <a href="#about">👤 About Me</a>
+    <a href="#gallery">📷 Gallery</a>
+    <a href="#links">🔗 Links</a>
+    <a href="#contact">📬 Contact</a>
+  </nav>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar" aria-hidden="true">
+    <span class="marquee-inner">
+      ★ NEW POST: My Favourite Things This Month &nbsp;&nbsp;&nbsp;
+      ✦ Currently Reading: Something Good &nbsp;&nbsp;&nbsp;
+      ★ Currently Listening: Vibes Only &nbsp;&nbsp;&nbsp;
+      ✦ Life Update: Living &amp; Learning &nbsp;&nbsp;&nbsp;
+      ★ Thanks for visiting! Sign the guestbook below! &nbsp;&nbsp;&nbsp;
+    </span>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="container">
+
+    <!-- MAIN CONTENT -->
+    <main id="main">
+
+      <section id="posts" aria-labelledby="postsHeading">
+        <h2 class="section-heading" id="postsHeading">
+          Latest Posts
+          <span class="count" id="postsCount"></span>
+        </h2>
+
+        <!-- SEARCH + FILTERS -->
+        <div class="toolbar">
+          <form class="search-form" id="searchForm" role="search">
+            <label class="sr-only" for="searchInput">Search posts</label>
+            <input type="search" id="searchInput" name="q" placeholder="Search posts…" autocomplete="off" maxlength="80"/>
+            <button type="submit" class="btn">Search</button>
+          </form>
+          <div class="chips" id="categoryChips" role="group" aria-label="Filter posts by category"></div>
+          <p class="toolbar-status" id="toolbarStatus" aria-live="polite"></p>
+        </div>
+
+        <!-- FEATURED -->
+        <article class="featured" id="featuredPost" aria-label="Featured post"></article>
+
+        <div class="divider" id="morePostsDivider">✦ MORE POSTS ✦</div>
+
+        <!-- POST GRID -->
+        <div class="post-grid" id="postGrid"></div>
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" id="emptyState" hidden>
+          <p><strong>No posts found.</strong> Try a different search or category.</p>
+          <button type="button" class="btn btn-ghost" id="resetFilters">Clear filters</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside aria-label="Sidebar">
+
+      <!-- About -->
+      <div class="widget">
+        <div class="widget-title">About Me</div>
+        <div class="widget-body">
+          <div class="about-avatar" aria-hidden="true">H</div>
+          <p class="about-text">
+            Hey! I'm <strong>Honour</strong> — late teens, Nigeria, far too many thoughts.
+            I write about life, the internet, football and everything in between.
+            For years I've lived by my own <strong>Bro Code</strong>.
+          </p>
+          <a class="about-more" href="#about">Read the full story »</a>
+        </div>
+      </div>
+
+      <!-- Visitor Counter -->
+      <div class="widget">
+        <div class="widget-title">Visitor Count</div>
+        <div class="widget-body">
+          <div class="counter">
+            <div class="counter-digits" id="counterDigits" aria-hidden="true"></div>
+            <div class="counter-label" id="counterLabel">You are visitor #000000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Posts -->
+      <div class="widget">
+        <div class="widget-title">Recent Posts</div>
+        <div class="widget-body">
+          <ul class="recent-list" id="recentPosts"></ul>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="widget">
+        <div class="widget-title">Categories</div>
+        <div class="widget-body">
+          <ul class="cat-list" id="sidebarCategories"></ul>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ABOUT SECTION -->
+  <section class="about-section" id="about" aria-labelledby="aboutHeading">
+    <div class="about-grid">
+      <div>
+        <div class="about-avatar" aria-hidden="true">H</div>
+      </div>
+      <div class="about-intro">
+        <h2 id="aboutHeading">About Honour</h2>
+        <p class="about-role">The guy behind the byline</p>
+        <div class="about-bio">
+          <p>Hey! I'm Honour. It's a legen… wait for it… dary name — the kind only the manliest of men get. Though, you can probably already tell that from my blog. I'm a guy in my late teens, born in 2007 and raised in Nigeria, and I'm currently an intern at Nestlé Nigeria PLC — the most prominent and amazing food company in this nation.</p>
+          <p>For years, I've lived by the <strong>“Bro Code”</strong> — my own code of rules that should be applied to every bro in this nation. I wrote a few of them down, if you're curious.</p>
+          <p>When I was younger, my mother, Glorious, told me that my father was Bob Barker, longtime host of <em>The Price Is Right</em>, and it sounded very reasonable. I mean, how awesome is Bob Barker? Later on in life, I found out that my father is a man by the name of Charles — and when I found him, I ended up finding a whole new family to add to my life. I have another brother, Majesty, who I grew up with, and unlike me, he's African American. Which is awesome.</p>
+          <p>Tunmise, my best friend, is a great bro. He's kind of private sometimes and prefers to keep to himself, like me — but he's a great friend.</p>
+          <p>This blog is my corner of the internet: no algorithm, no character limit, just me and a blank page. Welcome.</p>
+        </div>
+        <div class="about-facts">
+          <span class="fact"><strong>Born:</strong> 2007</span>
+          <span class="fact"><strong>Based in:</strong> Nigeria</span>
+          <span class="fact"><strong>Day job:</strong> Intern, Nestlé Nigeria PLC</span>
+          <span class="fact"><strong>Best friend:</strong> Tunmise</span>
+          <span class="fact"><strong>Code:</strong> The Bro Code</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section class="band" id="gallery" aria-labelledby="galleryHeading">
+    <div class="band-inner">
+      <h2 class="band-heading" id="galleryHeading">Snapshots</h2>
+      <p class="band-sub">A few things from around my desk · more pictures coming soon</p>
+      <div class="gallery-grid">
+        <div class="polaroid">
+          <div class="polaroid-frame" aria-hidden="true">📚</div>
+          <p>Currently reading: something good</p>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-frame" aria-hidden="true">🎧</div>
+          <p>On repeat: vibes only</p>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-frame" aria-hidden="true">⚽</div>
+          <p>Match night under the lights</p>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-frame" aria-hidden="true">☕</div>
+          <p>Slow mornings, hot drink</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINKS SECTION -->
+  <section class="band" id="links" aria-labelledby="linksHeading">
+    <div class="band-inner">
+      <h2 class="band-heading" id="linksHeading">Elsewhere on the Web</h2>
+      <p class="band-sub">Places worth clicking</p>
+      <div class="link-grid">
+        <a class="link-card" href="https://github.com/honour221" target="_blank" rel="noopener">
+          <div class="link-kicker">GitHub</div>
+          <h3>@honour221</h3>
+          <p>Code, projects and whatever else I'm building over on GitHub.</p>
+        </a>
+        <a class="link-card" href="https://github.com/honour221/honour-blog" target="_blank" rel="noopener">
+          <div class="link-kicker">Open Source</div>
+          <h3>This Blog's Source</h3>
+          <p>The code behind this newspaper. Fork it, fix my typos, or open a pull request.</p>
+        </a>
+        <a class="link-card" href="#contact">
+          <div class="link-kicker">Say Hello</div>
+          <h3>Sign the Guestbook</h3>
+          <p>Leave a note and tell me where you're reading from. It's the neighbourly thing to do.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / GUESTBOOK SECTION -->
+  <section class="band" id="contact" aria-labelledby="contactHeading">
+    <div class="band-inner">
+      <h2 class="band-heading" id="contactHeading">Sign My Guestbook</h2>
+      <p class="band-sub">Leave a note · say where you're from · make my day</p>
+      <div class="guestbook-layout">
+        <form class="guestbook-form" id="guestbookForm" novalidate>
+          <div>
+            <label for="gbName">Your name</label>
+            <input type="text" id="gbName" name="name" placeholder="Your name" maxlength="40" autocomplete="name" required/>
+          </div>
+          <div>
+            <label for="gbPlace">Where are you from?</label>
+            <input type="text" id="gbPlace" name="place" placeholder="City, country" maxlength="40"/>
+          </div>
+          <div>
+            <label for="gbMessage">Your message</label>
+            <textarea id="gbMessage" name="message" rows="4" placeholder="Leave a message…" maxlength="400" required></textarea>
+          </div>
+          <p class="form-error" id="guestbookError" role="alert"></p>
+          <button type="submit">✉ Sign It!</button>
+          <p class="form-note">Notes are saved in your browser on this device — no account needed. Please keep it friendly; anything hateful gets deleted by the editor (me).</p>
+        </form>
+        <div class="guestbook-entries" id="guestbookEntries" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-icons" aria-hidden="true">★ ✦ ♦ ✦ ★</div>
+    <div class="footer-nav">
+      <a href="#top">Home</a>
+      <a href="#posts">Posts</a>
+      <a href="#about">About Me</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#links">Links</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p>© 2025–<span id="year">2026</span> Honour's Blog · All Rights Reserved · Made With 💛</p>
+    <p>Best viewed at 1024×768 · Please sign the guestbook!</p>
+    <a class="footer-top" href="#top">↑ Back to top</a>
+  </footer>
+
+  <script src="assets/posts.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

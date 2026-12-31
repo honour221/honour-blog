@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Extra! Extra! Page not found — Honour's Blog</title>
+  <meta name="theme-color" content="#1a1209"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fdfaf3'/%3E%3Ctext x='32' y='50' font-size='52' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='%23b5251a'%3EH%3C/text%3E%3C/svg%3E"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Abril+Fatface&family=Special+Elite&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f5f0e8; --paper: #fdfaf3; --ink: #1a1209;
+      --red: #b5251a; --blue: #1a3a6b; --gold: #c9960c;
+      --gray: #888075; --border: #c4bba8; --shadow: #b5a98a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(180,160,120,0.15) 27px, rgba(180,160,120,0.15) 28px);
+      font-family: 'Courier Prime', monospace;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: var(--blue); color: #fff; font-family: 'Special Elite', cursive;
+      font-size: 0.7rem; letter-spacing: 0.12em; text-align: center;
+      padding: 5px 12px; border-bottom: 3px solid var(--gold);
+    }
+    main {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center;
+      padding: 40px 18px;
+    }
+    .card {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--shadow);
+      padding: 38px 32px;
+      max-width: 620px;
+      text-align: center;
+    }
+    .kicker {
+      font-family: 'Special Elite', cursive; font-size: 0.65rem;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--red);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Abril Fatface', cursive; font-weight: 400;
+      font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.1;
+      margin-bottom: 14px; text-shadow: 3px 3px 0 var(--shadow);
+    }
+    p { font-size: 0.9rem; line-height: 1.75; color: var(--ink); margin-bottom: 12px; }
+    .btn {
+      display: inline-block; margin-top: 14px;
+      font-family: 'Special Elite', cursive; font-size: 0.7rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      background: var(--ink); color: var(--paper);
+      border: 1px solid var(--ink); padding: 10px 18px;
+      text-decoration: none; transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+    footer {
+      background: var(--ink); color: #f5f0e8; text-align: center;
+      padding: 18px 16px; font-family: 'Special Elite', cursive;
+      font-size: 0.66rem; letter-spacing: 0.12em; border-top: 4px solid var(--gold);
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">★ WELCOME TO HONOUR'S CORNER OF THE INTERNET ★ &nbsp; EST. 2025 ★</div>
+  <main>
+    <div class="card">
+      <p class="kicker">Late Edition · Page Not Found</p>
+      <h1>Extra! Extra! This page is missing.</h1>
+      <p>We looked everywhere — under the presses, behind the sports section — but the page you were after doesn't exist.</p>
+      <p>Maybe it was never printed. Maybe it moved. Either way, the front page is a good place to start.</p>
+      <a class="btn" href="/honour-blog/">← Back to the front page</a>
+    </div>
+  </main>
+  <footer>
+    <p>© 2025–2026 Honour's Blog · All Rights Reserved · Made With 💛</p>
+  </footer>
+</body>
+</html>
